@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Birthday Admin Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 24px;
+            font-family: Arial, sans-serif;
+            background: #f5f3f0;
+            color: #252525;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin: 0;
+        }
+
+        .logout-form {
+            margin: 0;
+        }
+
+        .logout-btn {
+            background: #252525;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .logout-btn:hover {
+            background: #e87945;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .card {
+            padding: 24px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 18px #0000000a;
+        }
+
+        .card h3 {
+            margin: 0 0 14px;
+            font-size: 15px;
+            color: #666;
+        }
+
+        .number {
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .section {
+            margin-top: 24px;
+            background: white;
+            padding: 24px;
+            border-radius: 16px;
+            overflow-x: auto;
+        }
+
+        .section h2 {
+            margin-top: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            color: #666;
+            font-size: 13px;
+        }
+
+        .note {
+            color: #777;
+            font-size: 13px;
+            margin-top: 24px;
+        }
+
+        .status {
+            color: #666;
+            font-size: 14px;
+        }
+
+        @media (max-width: 550px) {
+            body {
+                padding: 16px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+
+            .card,
+            .section {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <div class="top-bar">
+            <div>
+                <h1>Birthday Admin Dashboard ❤️</h1>
+                <p class="subtitle">
+                    Website activity and security overview
+                </p>
+            </div>
+
+            <form
+                class="logout-form"
+                action="/admin-logout"
+                method="POST"
+            >
+                <button class="logout-btn" type="submit">
+                    Logout 🔒
+                </button>
+            </form>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Total PIN Attempts</h3>
+                <div class="number" id="attempts">--</div>
+            </div>
+
+            <div class="card">
+                <h3>Successful Unlocks</h3>
+                <div class="number" id="unlocks">--</div>
+            </div>
+
+            <div class="card">
+                <h3>Recorded Page Visits</h3>
+                <div class="number" id="visits">--</div>
+            </div>
+
+            <div class="card">
+                <h3>Failed PIN Attempts</h3>
+                <div class="number" id="failed">--</div>
+            </div>
+
+        </div>
+
+        <div class="section">
+            <h2>Recent Activity</h2>
+
+            <p class="status" id="status">
+                Loading dashboard data...
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Activity</th>
+                        <th>Time (UTC)</th>
+                    </tr>
+                </thead>
+
+                <tbody id="activity"></tbody>
+            </table>
+        </div>
+
+        <p class="note">
+            Private project dashboard. Protect the dashboard and its
+            API before deploying the website publicly.
+        </p>
+
+    </div>
+
+    <script>
+        async function loadDashboard() {
+            const status = document.getElementById("status");
+
+            try {
+                const response = await fetch("/api/admin-dashboard");
+
+                if (response.status === 401) {
+                    window.location.href = "/admin";
+                    return;
+                }
+
+                if (!response.ok) {
+                    throw new Error("Dashboard data is unavailable.");
+                }
+
+                const data = await response.json();
+
+                document.getElementById("attempts").textContent =
+                    data.pin_attempts ?? 0;
+
+                document.getElementById("unlocks").textContent =
+                    data.successful_unlocks ?? 0;
+
+                document.getElementById("visits").textContent =
+                    data.page_visits ?? 0;
+
+                document.getElementById("failed").textContent =
+                    data.failed_attempts ?? 0;
+
+                const activity = document.getElementById("activity");
+                activity.replaceChildren();
+
+                const items = Array.isArray(data.recent_activity)
+                    ? data.recent_activity
+                    : [];
+
+                if (items.length === 0) {
+                    const row = document.createElement("tr");
+                    const cell = document.createElement("td");
+
+                    cell.colSpan = 2;
+                    cell.textContent = "No recent activity found.";
+
+                    row.appendChild(cell);
+                    activity.appendChild(row);
+                } else {
+                    items.forEach(item => {
+                        const row = document.createElement("tr");
+                        const eventCell = document.createElement("td");
+                        const timeCell = document.createElement("td");
+
+                        eventCell.textContent = item.activity ?? "Activity";
+                        timeCell.textContent = item.time ?? "Time unavailable";
+
+                        row.append(eventCell, timeCell);
+                        activity.appendChild(row);
+                    });
+                }
+
+                status.textContent =
+                    "Dashboard data loaded successfully.";
+
+            } catch (error) {
+                status.textContent =
+                    "Unable to load dashboard data. Check the server and API.";
+            }
+        }
+
+        loadDashboard();
+    </script>
+</body>
+</html>

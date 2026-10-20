@@ -1,0 +1,108 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    <title>For Sivaranjani ❤️</title>
+
+    <!-- Existing stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- New love story timeline stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='love-timeline.css') }}">
+</head>
+
+<body>
+    <!-- Background effects -->
+    <div class="bg" id="bg"></div>
+    <div class="veil"></div>
+    <div class="grain"></div>
+    <div class="sparkles"></div>
+
+    <!-- Birthday countdown screen -->
+    <section id="dateLock" class="screen">
+        <div class="card lock-card">
+            <div class="tiny">A LITTLE SURPRISE IS WAITING</div>
+            <div class="heart">♥</div>
+
+            <h1>Not yet… ❤️</h1>
+
+            <p>
+                This little world opens on<br>
+                <strong>31 August 2026</strong>
+            </p>
+
+            <div class="countdown">
+                <div>
+                    <strong id="d">00</strong>
+                    <span>Days</span>
+                </div>
+
+                <div>
+                    <strong id="h">00</strong>
+                    <span>Hours</span>
+                </div>
+
+                <div>
+                    <strong id="m">00</strong>
+                    <span>Minutes</span>
+                </div>
+
+                <div>
+                    <strong id="s">00</strong>
+                    <span>Seconds</span>
+                </div>
+            </div>
+
+            <p class="wait">
+                Come back when the countdown reaches zero. 💕
+            </p>
+        </div>
+    </section>
+
+    <!-- PIN screen -->
+    <section id="pinGate" class="screen hidden">
+        <div class="card">
+            <div class="tiny">A LITTLE WORLD MADE FOR YOU</div>
+            <div class="heart">♥</div>
+
+            <h1>Before you enter…</h1>
+
+            <p>
+                This surprise has a little secret.<br>
+                Enter the PIN I chose for you.
+            </p>
+
+            <div class="dots" id="dots"></div>
+            <div class="keypad" id="keypad"></div>
+
+            <div class="pin-error" id="pinError">
+                Not this one ❤️ Try again.
+            </div>
+        </div>
+    </section>
+
+    <!-- Main birthday website pages are created by script.js -->
+    <main id="app" class="app hidden"></main>
+
+    <!-- Music control -->
+    <button id="musicBtn" class="music">
+        ♫ <span>Music</span>
+    </button>
+
+    <!-- Page navigation -->
+    <div id="nav" class="nav hidden">
+        <button id="prev" aria-label="Previous page">←</button>
+        <span id="counter">01 / 10</span>
+        <button id="next" aria-label="Next page">→</button>
+    </div>
+
+    <!-- Toast notifications -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Existing JavaScript -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

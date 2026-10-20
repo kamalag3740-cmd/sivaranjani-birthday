@@ -1,0 +1,185 @@
+/* =====================================
+   ANIMATED LOVE STORY TIMELINE
+===================================== */
+
+.love-timeline {
+    width: min(850px, 100%);
+    margin: 30px auto;
+    padding: 10px 12px 25px;
+    position: relative;
+}
+
+.timeline-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.timeline-heading .timeline-label {
+    color: #ffb4cb;
+    font: 700 11px/1.5 Arial, sans-serif;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+}
+
+.timeline-heading h2 {
+    margin-top: 12px;
+}
+
+.timeline-heading p {
+    color: #f1e5eb;
+}
+
+.timeline-list {
+    position: relative;
+    padding: 5px 0;
+}
+
+.timeline-list::before {
+    content: "";
+    position: absolute;
+    left: 22px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        #ff6f9d 10%,
+        #ffb4cb 80%,
+        transparent
+    );
+}
+
+.timeline-item {
+    position: relative;
+    padding: 0 0 28px 58px;
+    opacity: 0;
+    transform: translateY(22px);
+    animation: timelineReveal 0.7s ease forwards;
+}
+
+.timeline-item:nth-child(1) { animation-delay: 0.1s; }
+.timeline-item:nth-child(2) { animation-delay: 0.25s; }
+.timeline-item:nth-child(3) { animation-delay: 0.4s; }
+.timeline-item:nth-child(4) { animation-delay: 0.55s; }
+.timeline-item:nth-child(5) { animation-delay: 0.7s; }
+
+.timeline-dot {
+    position: absolute;
+    left: 12px;
+    top: 18px;
+    width: 22px;
+    height: 22px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: white;
+    background: #b82c60;
+    border: 2px solid #ffb4cb;
+    box-shadow: 0 0 18px rgba(255, 111, 157, 0.45);
+    z-index: 1;
+}
+
+.timeline-card {
+    padding: 22px;
+    border: 1px solid rgba(255, 180, 203, 0.18);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.timeline-card:hover {
+    transform: translateY(-4px);
+    background: rgba(255, 255, 255, 0.11);
+    border-color: rgba(255, 180, 203, 0.4);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+.timeline-date {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: #ffb4cb;
+    font: 700 12px/1.5 Arial, sans-serif;
+    letter-spacing: 0.08em;
+}
+
+.timeline-card h3 {
+    margin: 0 0 10px;
+    color: #fff;
+    font-size: 22px;
+}
+
+.timeline-card p {
+    margin: 0;
+    color: #f1e5eb;
+    font: 14px/1.8 Arial, sans-serif;
+}
+
+.timeline-icon {
+    display: inline-block;
+    margin-right: 7px;
+}
+
+@keyframes timelineReveal {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 700px) {
+    .love-timeline {
+        padding: 5px 0 20px;
+        margin-top: 20px;
+    }
+
+    .timeline-heading {
+        margin-bottom: 25px;
+    }
+
+    .timeline-item {
+        padding-left: 48px;
+        padding-bottom: 20px;
+    }
+
+    .timeline-list::before {
+        left: 17px;
+    }
+
+    .timeline-dot {
+        left: 7px;
+        width: 22px;
+        height: 22px;
+    }
+
+    .timeline-card {
+        padding: 17px;
+        border-radius: 16px;
+    }
+
+    .timeline-card h3 {
+        font-size: 19px;
+    }
+
+    .timeline-card p {
+        font-size: 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .timeline-item {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+
+    .timeline-card {
+        transition: none;
+    }
+}
